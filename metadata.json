@@ -1,0 +1,6 @@
+{
+  "name": "THE CAFE — Editorial Luxury Cafe & Dining",
+  "description": "An editorial luxury cafe and dining digital experience featuring dynamic brand personalization, curated multi-cuisine signatures, interactive WhatsApp ordering, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
