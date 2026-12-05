@@ -1017,16 +1017,51 @@ export default function App() {
         {/* 4. SECTION 02 — THE SIGNATURES */}
         <section className="py-24 sm:py-32 bg-[#171411] border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 pb-8 border-b border-white/10">
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-[#D4A359] mb-3">
-                  02 / THE SIGNATURES
-                </p>
-                <h2 className="font-serif-editorial text-3xl sm:text-5xl text-[#F5F0E8]">
-                  Made to <em className="italic text-[#D4A359] font-normal">Crave.</em>
+                <motion.div
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  className="inline-flex items-center gap-3 mb-3"
+                >
+                  <span className="w-8 h-px bg-[#D4A359]" />
+                  <p className="text-xs uppercase tracking-[0.28em] text-[#D4A359]">
+                    02 / THE SIGNATURES · CHEF’S TRILOGY
+                  </p>
+                </motion.div>
+                <h2 className="font-serif-editorial text-4xl sm:text-6xl text-[#F5F0E8] leading-[1.08]">
+                  {['Made', 'to'].map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                      className="inline-block mr-[0.25em]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                  <motion.em
+                    initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.75, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block italic text-[#D4A359] font-normal relative"
+                  >
+                    Crave.
+                    <motion.span
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.45 }}
+                      className="absolute -bottom-1 left-0 right-0 h-px bg-[#D4A359]/60 origin-left"
+                    />
+                  </motion.em>
                 </h2>
               </div>
-              <p className="text-sm text-[#F5F0E8]/70 max-w-md">
+              <p className="text-sm text-[#F5F0E8]/70 max-w-md leading-relaxed">
                 Three defining plates from our kitchen—each balancing bold technique, heirloom
                 ingredients, and unforgettable flavour.
               </p>
@@ -1036,42 +1071,61 @@ export default function App() {
               {signatureDishes.map((dish, idx) => (
                 <motion.div
                   key={dish.id}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group rounded-2xl bg-[#0E0C0A] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#D4A359]/50 transition-all"
+                  transition={{ delay: idx * 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -8 }}
+                  className="group rounded-2xl bg-[#0E0C0A] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#D4A359]/60 transition-all duration-300 shadow-lg"
                 >
                   <div>
                     <div className="relative h-64 overflow-hidden">
                       <ResilientImage
                         src={dish.image}
                         alt={dish.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A] via-transparent to-transparent" />
-                      <span className="absolute top-4 left-4 text-[11px] uppercase tracking-[0.2em] text-[#D4A359] bg-[#0E0C0A]/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A] via-[#0E0C0A]/25 to-transparent" />
+                      <span className="absolute top-4 left-4 text-[11px] uppercase tracking-[0.2em] text-[#D4A359] bg-[#0E0C0A]/85 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/10">
                         {dish.signatureIndex}
+                      </span>
+                      <span className="absolute bottom-3 right-5 font-serif-editorial italic text-3xl text-[#D4A359]/85">
+                        0{idx + 1}
                       </span>
                     </div>
 
-                    <div className="p-6">
-                      <div className="text-xs text-[#F5F0E8]/60 mb-1 flex items-center justify-between">
+                    <div className="p-6 sm:p-7">
+                      <div className="text-[11px] uppercase tracking-[0.2em] text-[#D4A359]/90 mb-2 flex items-center gap-2">
                         <span>{dish.category}</span>
-                        <span className="font-semibold text-[#D4A359] tabular-nums">
+                        <span>·</span>
+                        <span className="font-serif-editorial italic capitalize text-[#F5F0E8]/70">
+                          {dish.spiceLevel} Spice
+                        </span>
+                      </div>
+
+                      <div className="flex items-baseline justify-between gap-2 mb-2.5">
+                        <h3 className="font-serif-editorial text-2xl sm:text-[26px] text-[#F5F0E8] group-hover:text-[#D4A359] transition-colors leading-snug">
+                          {dish.name}
+                        </h3>
+                        <span className="flex-1 border-b border-dotted border-white/20 mx-1.5 mb-1.5" />
+                        <span className="font-serif-editorial text-2xl text-[#D4A359] tabular-nums shrink-0">
                           ₹{dish.price}
                         </span>
                       </div>
-                      <h3 className="font-serif-editorial text-2xl text-[#F5F0E8] mb-2">
-                        {dish.name}
-                      </h3>
-                      <p className="text-sm text-[#F5F0E8]/70 line-clamp-2 leading-relaxed">
+
+                      <div className="w-10 group-hover:w-full h-px bg-[#D4A359]/45 transition-all duration-500 mb-3.5" />
+
+                      <p className="text-sm text-[#F5F0E8]/70 line-clamp-2 leading-relaxed mb-3">
                         {dish.shortDesc}
+                      </p>
+
+                      <p className="font-serif-editorial italic text-xs text-[#D4A359]/80 truncate">
+                        Tasting notes: {dish.ingredients.slice(0, 3).join(' · ')}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-2 flex items-center gap-3">
+                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2 flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setSelectedDish(dish)}
@@ -1079,8 +1133,9 @@ export default function App() {
                     >
                       Discover the Dish
                     </button>
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.94 }}
                       onClick={() => addToCart(dish)}
                       aria-label={`Add ${dish.name} to cart`}
                       className="p-3 rounded-xl bg-[#D4A359] text-[#0E0C0A] hover:bg-[#e3b56b] transition-colors"
@@ -1090,7 +1145,7 @@ export default function App() {
                       ) : (
                         <Plus className="w-4 h-4" />
                       )}
-                    </button>
+                    </motion.button>
                   </div>
                 </motion.div>
               ))}
@@ -1099,116 +1154,232 @@ export default function App() {
         </section>
 
         {/* 5. SECTION 03 — THE CROWD FAVOURITES (LIGHT IVORY CONTRAST SURFACE) */}
-        <section id="menu" className="py-24 sm:py-32 bg-[#F5F0E8] text-[#0E0C0A]">
+        <section id="menu" className="py-24 sm:py-32 bg-[#F5F0E8] text-[#0E0C0A] relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            {/* Editorial Menu Header with Staggered Word & Line Reveal */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-8 border-b border-[#0E0C0A]/10">
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-[#8C6229] mb-3 font-semibold">
-                  03 / THE CROWD FAVOURITES
-                </p>
-                <h2 className="font-serif-editorial text-3xl sm:text-5xl text-[#0E0C0A]">
-                  Your Next Favourite{' '}
-                  <em className="italic text-[#8C6229] font-normal">Starts Here.</em>
+                <motion.div
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="inline-flex items-center gap-3 mb-3"
+                >
+                  <span className="w-8 h-px bg-[#8C6229]" />
+                  <p className="text-xs uppercase tracking-[0.28em] text-[#8C6229] font-semibold">
+                    03 / THE CROWD FAVOURITES · CURATED MENU
+                  </p>
+                </motion.div>
+
+                <h2 className="font-serif-editorial text-4xl sm:text-6xl text-[#0E0C0A] leading-[1.08] tracking-tight">
+                  {['Your', 'Next', 'Favourite'].map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.65,
+                        delay: idx * 0.08,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="inline-block mr-[0.25em]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                  <motion.em
+                    initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.75, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block italic text-[#8C6229] font-normal relative"
+                  >
+                    Starts Here.
+                    <motion.span
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute -bottom-1 left-0 right-0 h-px bg-[#8C6229]/60 origin-left"
+                    />
+                  </motion.em>
                 </h2>
               </div>
-              <p className="text-sm text-[#0E0C0A]/70 max-w-md">
-                Explore our most requested plates across eight culinary disciplines. Filter by
-                craving or add directly to your WhatsApp table order.
-              </p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="max-w-md space-y-2"
+              >
+                <p className="font-serif-editorial italic text-lg text-[#8C6229]">
+                  “Eight culinary chapters, one unforgettable table.”
+                </p>
+                <p className="text-sm text-[#0E0C0A]/70 leading-relaxed">
+                  Explore our most requested plates across eight culinary disciplines. Filter by
+                  craving or add directly to your WhatsApp table order.
+                </p>
+              </motion.div>
             </div>
 
-            {/* Interactive Category Filter Buttons */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10">
-              {CATEGORIES.map((category) => {
-                const active = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase whitespace-nowrap shrink-0 transition-all ${
-                      active
-                        ? 'bg-[#0E0C0A] text-[#F5F0E8] shadow-sm'
-                        : 'bg-[#E8E0D4] text-[#0E0C0A]/80 hover:bg-[#dcd2c3]'
-                    }`}
+            {/* Interactive Category Filter Bar with Smooth Sliding Pill */}
+            <div className="flex items-center justify-between gap-4 mb-10 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
+                {CATEGORIES.map((category) => {
+                  const active = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setActiveCategory(category)}
+                      className={`relative px-4 py-2 rounded-full text-xs font-semibold tracking-[0.13em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+                        active
+                          ? 'text-[#F5F0E8]'
+                          : 'bg-[#E8E0D4]/80 text-[#0E0C0A]/75 hover:text-[#0E0C0A] hover:bg-[#ded4c5]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="activeMenuCategoryPill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-[#0E0C0A] shadow-md"
+                        />
+                      )}
+                      <span className="relative z-10">{category}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Dynamic Editorial Chapter Counter */}
+              <motion.div
+                key={activeCategory}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8C6229] font-medium shrink-0"
+              >
+                <span className="font-serif-editorial italic text-base capitalize">
+                  {activeCategory}
+                </span>
+                <span>·</span>
+                <span className="tabular-nums">{filteredDishes.length} Signature Plates</span>
+              </motion.div>
+            </div>
+
+            {/* 8 Bestselling Dish Cards Grid with Editorial Typography & Motion */}
+            <motion.div
+              layout
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredDishes.map((dish, idx) => (
+                  <motion.div
+                    key={dish.id}
+                    layout
+                    initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: idx * 0.05,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ y: -6 }}
+                    className="group rounded-2xl bg-white border border-[#0E0C0A]/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#8C6229]/40 transition-all duration-300"
                   >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
+                    <div>
+                      <div className="relative h-56 overflow-hidden bg-[#171411]">
+                        <ResilientImage
+                          src={dish.image}
+                          alt={dish.name}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A]/65 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
 
-            {/* 8 Bestselling Dish Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredDishes.map((dish) => (
-                <motion.div
-                  key={dish.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="group rounded-2xl bg-white border border-[#0E0C0A]/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all"
-                >
-                  <div>
-                    <div className="relative h-52 overflow-hidden bg-[#171411]">
-                      <ResilientImage
-                        src={dish.image}
-                        alt={dish.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-[#0E0C0A]/85 text-[#D4A359] px-3 py-1 rounded-full">
-                        Bestseller
-                      </div>
-                    </div>
+                        <div className="absolute top-3.5 left-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] bg-[#0E0C0A]/90 text-[#D4A359] px-3 py-1 rounded-full backdrop-blur-sm">
+                          Bestseller
+                        </div>
 
-                    <div className="p-5">
-                      <div className="flex items-center justify-between text-xs text-[#0E0C0A]/60 mb-1.5">
-                        <span>{dish.category}</span>
-                        <span>·</span>
-                        <span>{dish.isVeg ? 'Veg' : 'Non-Veg'}</span>
-                      </div>
-                      <div className="flex items-baseline justify-between gap-2 mb-2">
-                        <h3 className="font-serif-editorial text-xl font-semibold text-[#0E0C0A]">
-                          {dish.name}
-                        </h3>
-                        <span className="font-semibold text-base text-[#8C6229] tabular-nums shrink-0">
-                          ₹{dish.price}
+                        {/* Editorial Index Number Watermark on Image Corner */}
+                        <span className="absolute bottom-3 right-4 font-serif-editorial italic text-2xl text-[#F5F0E8]/90 drop-shadow">
+                          № 0{idx + 1}
                         </span>
                       </div>
-                      <p className="text-xs text-[#0E0C0A]/70 line-clamp-2 leading-relaxed">
-                        {dish.shortDesc}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="p-5 pt-0 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedDish(dish)}
-                      className="px-3 py-2.5 rounded-xl border border-[#0E0C0A]/15 text-xs font-medium text-[#0E0C0A] hover:border-[#0E0C0A] transition-colors whitespace-nowrap"
-                    >
-                      View Details
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => addToCart(dish)}
-                      className="flex-1 py-2.5 px-3 rounded-xl bg-[#0E0C0A] text-[#F5F0E8] text-xs font-semibold uppercase tracking-wider hover:bg-[#27221d] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
-                    >
-                      {addedDishId === dish.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#D4A359]" />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="w-3.5 h-3.5 text-[#D4A359]" />
-                          <span>Add to Cart</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                      <div className="p-5 sm:p-6">
+                        {/* Unboxed Editorial Metadata Kicker */}
+                        <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-[#8C6229] font-semibold mb-2 whitespace-nowrap overflow-hidden">
+                          <span className="truncate">{dish.category}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className={dish.isVeg ? 'text-emerald-800 shrink-0' : 'text-amber-900 shrink-0'}>
+                            {dish.isVeg ? 'Veg' : 'Non-Veg'}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-serif-editorial italic capitalize font-normal text-[#0E0C0A]/65 shrink-0">
+                            {dish.spiceLevel}
+                          </span>
+                        </div>
+
+                        {/* Dish Title + Fine-Dining Dotted Leader + Editorial Serif Price */}
+                        <div className="flex items-baseline justify-between gap-2 mb-2.5">
+                          <h3 className="font-serif-editorial text-xl sm:text-[22px] font-semibold text-[#0E0C0A] group-hover:text-[#8C6229] transition-colors leading-snug">
+                            {dish.name}
+                          </h3>
+                          <span className="flex-1 border-b border-dotted border-[#0E0C0A]/25 mx-1 mb-1 min-w-[12px]" />
+                          <span className="font-serif-editorial text-xl font-bold text-[#0E0C0A] group-hover:text-[#8C6229] transition-colors tabular-nums shrink-0">
+                            ₹{dish.price}
+                          </span>
+                        </div>
+
+                        {/* Animated Accent Hairline under Title */}
+                        <div className="w-8 group-hover:w-full h-px bg-[#8C6229]/40 transition-all duration-500 mb-3" />
+
+                        <p className="text-xs text-[#0E0C0A]/75 line-clamp-2 leading-relaxed mb-3">
+                          {dish.shortDesc}
+                        </p>
+
+                        {/* Italicized Culinary Notes Preview */}
+                        <p className="font-serif-editorial italic text-xs text-[#0E0C0A]/60 truncate">
+                          Notes: {dish.ingredients.slice(0, 3).join(', ')}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDish(dish)}
+                        className="px-3.5 py-2.5 rounded-xl border border-[#0E0C0A]/15 text-xs font-medium text-[#0E0C0A] hover:border-[#0E0C0A] hover:bg-[#F5F0E8]/60 transition-colors whitespace-nowrap"
+                      >
+                        View Details
+                      </button>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        onClick={() => addToCart(dish)}
+                        className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#0E0C0A] text-[#F5F0E8] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#8C6229] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
+                      >
+                        {addedDishId === dish.id ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#D4A359]" />
+                            <span>Added</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="w-3.5 h-3.5 text-[#D4A359]" />
+                            <span>Add to Cart</span>
+                          </>
+                        )}
+                      </motion.button>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           </div>
         </section>
 
